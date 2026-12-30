@@ -9,6 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/illbouze1994/kaku/releases/latest/download/Kaku-windows.zip"><b>Download for Windows</b></a> (about 1 GB, free) |
+  <a href="https://github.com/illbouze1994/kaku/releases/latest">Mac and Linux (trial)</a> |
   <a href="https://illbouze1994.github.io/kaku/">Website (Japanese)</a> |
   <a href="README.md">日本語</a>
 </p>
@@ -24,6 +25,11 @@
 1. Right-click the ZIP file and choose "Extract All".
 2. Open `kaku.exe` in the "Kaku" folder.
 3. If "Windows protected your PC" appears, click "More info", then "Run anyway". It appears because Kaku does not have a paid publisher signature.
+
+**Mac and Linux (trial)**
+
+See the [release page](https://github.com/illbouze1994/kaku/releases/latest) for the files and how to install them. On a Mac, the first launch is blocked because Kaku has no paid developer signature. Open System Settings, go to Privacy & Security, and click Open Anyway.
+Voice commands and AI picture search need one more download (about 900 MB). We have not yet tested the Mac and Linux versions with a real pen tablet, Japanese input, or a real microphone or camera.
 
 **Draw a page**
 
@@ -50,6 +56,7 @@ Your work is saved automatically. Press Ctrl+Z to undo.
 
 - **Try another version:** draw an alternative while keeping the current drawing.
 - **Import:** CLIP STUDIO PAINT files (.clip), PSD, images and PDF. Scanned line art can be turned into editable lines.
+- **Read lines from a camera or video:** point a camera at your hand as you draw on paper, or load a video of drawing, and Kaku brings the lines in, in the order they were drawn. Pen pressure is not captured.
 - **Export:** PNG, TIFF, PSD, PDF, EPUB, SVG, MP4, GIF and more.
 - **Connect an AI:** AI apps such as Claude Desktop can look at your page and draw lines on it. Nothing is connected unless you turn it on.
 - **Draw together:** two PCs on the same Wi-Fi can draw on the same page. Drawing together over the internet is still experimental.

@@ -9,6 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/illbouze1994/kaku/releases/latest/download/Kaku-windows.zip"><b>Windows版をダウンロード</b></a>（約1GB・無料）　|　
+  <a href="https://github.com/illbouze1994/kaku/releases/latest">Mac版とLinux版（お試し）</a>　|　
   <a href="https://illbouze1994.github.io/kaku/">紹介のページ</a>　|　
   <a href="README.en.md">English</a>
 </p>
@@ -22,6 +23,11 @@
 1. ZIPを右クリックし、「すべて展開」を選びます。
 2. 「Kaku」フォルダの `kaku.exe` を開きます。
 3. 「WindowsによってPCが保護されました」と出たら、「詳細情報」、「実行」の順に押します。発行元を示す有料の署名を付けていないため、この画面が出ます。
+
+**MacとLinuxで開く（お試し）**
+
+入れ方は、[リリースのページ](https://github.com/illbouze1994/kaku/releases/latest)にあります。Macでは、初めて開くと「開発元を確認できない」と出て止まります。システム設定の「プライバシーとセキュリティ」の「このまま開く」を押すと、開きます。
+声の指示と、AIで絵を探すことには、別のファイル（約900MB）も要ります。本物のペンタブ、日本語入力、本物のマイクとカメラでは、まだ確かめていません。
 
 **描く**
 
@@ -48,6 +54,7 @@
 
 - **描き分ける:** 今の絵を残したまま、別の案を描けます。
 - **取り込む:** クリスタ（.clip）、PSD、画像、PDFを入れられます。線画のスキャンは、直せる線に起こせます。
+- **カメラや動画から線を読む:** 紙に描いている手元をカメラで写すか、描いている動画を入れると、線を描いた順に取り込めます。筆圧は読めません。
 - **書き出す:** PNG、TIFF、PSD、PDF、EPUB、SVG、MP4、GIFなどにできます。
 - **AIとつなぐ:** Claude DesktopなどのAIから、紙を見たり、線を描いたりできます。使わなければ、つながりません。
 - **いっしょに描く:** 同じWi-Fiの2台で、同じ紙に描けます。インターネット越しは、まだお試しです。
