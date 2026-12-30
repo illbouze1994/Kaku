@@ -63,11 +63,19 @@ Your work is saved automatically. Press Ctrl+Z to undo.
 
 ## Core concept
 
-<!-- TODO -->
+When people draw, what they are actually doing is drawing lines. It makes no difference whether the result becomes a painting, a manga or an animation.
+
+So I decided to make software that lets you feel you can do anything with a single pencil. The person drawing can focus on drawing and on the story. And not only the finished picture but also the process that led to it can be kept. These two ideas are where Kaku began.
 
 ## Philosophical background
 
-<!-- TODO -->
+Software, too, is a statement of philosophy.
+
+At the root of Kaku is the idea of holding the line as the basic unit. This draws on the French philosopher Jacques Derrida and his theory of writing (écriture). To this line I brought the idea of "correctability" (teisei kanōsei), as argued by the Japanese philosopher Hiroki Azuma.
+
+When you fix a line in Kaku, the original line itself does not change. A different line, much like it, is simply added. The earlier line remains.
+
+The full text is in [Why I made Kaku](https://illbouze1994.github.io/kaku/why.html) (Japanese).
 
 ## Terms of use
 
