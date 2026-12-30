@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kakuのページ</title>
+<meta name="claude:search" content="漫画とアニメーションの描画ソフトKakuの公式ページ。紹介を読み、Windows版をダウンロードし、PayPalで寄付できる。白い紙に黒いコマ枠を並べた、漫画の1ページのような見た目。ランディングページ、寄付ページ。">
+<meta name="description" content="線を1本ずつ残す、漫画とアニメーションのための描画ソフト。無料で、仕事にも使えます。">
+<meta property="og:title" content="Kaku">
+<meta property="og:description" content="線を1本ずつ残す、漫画とアニメーションのための描画ソフト。無料で、仕事にも使えます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://illbouze1994.github.io/kaku/">
+<meta property="og:image" content="https://illbouze1994.github.io/kaku/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icon.png">
+<style>
+@font-face{font-family:KakuZen;src:url(font/black.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:KakuZen;src:url(font/medium.woff2) format("woff2");font-weight:500;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#000;color-scheme:light;font:500 17px/1.75 KakuZen,"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure,ol{margin:0}
+h2{font-weight:900;font-size:clamp(28px,4vw,44px);line-height:1.25}
+h3{font-weight:900;font-size:20px;line-height:1.4;margin-bottom:6px;word-break:auto-phrase;text-wrap:balance}
+p,li,figcaption{text-wrap:pretty}
+img,video{display:block;width:100%;height:auto}
+.in{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:4px solid #1f6fe5;outline-offset:3px}
+
+/*nav*/nav{display:flex;flex-wrap:wrap;gap:0 22px;padding-top:10px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;text-decoration:none}nav a:hover{text-decoration:underline}
+nav a[aria-current]{font-weight:900;border-bottom:4px solid #000}
+.door{display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:24px 40px;align-items:center;padding-block:8px 72px}
+.door p{text-wrap:balance;font-weight:900;font-size:clamp(26px,3.6vw,46px);line-height:1.4;word-break:auto-phrase}
+.door div{display:grid;gap:14px;justify-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);padding-top:22px}
+.koma{background:#000;padding:5px}
+.koma>div{background:#fff;height:100%}
+.a,.a>div{clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+.b,.b>div{clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
+.b{margin-left:-9%}
+.a>div{padding:clamp(22px,3.4vw,48px);padding-right:15%;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.b img{height:100%;min-height:460px;object-fit:cover;object-position:46% 50%}
+.lead{font-weight:900;font-size:clamp(20px,2.15vw,29px);line-height:1.55;word-break:auto-phrase}
+.go{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:10px 28px;background:#1f6fe5;color:#fff;font:900 19px/1.3 KakuZen,"Hiragino Sans","Yu Gothic UI",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#1559bd}
+.small{font-size:14px;line-height:1.7}
+
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-block:14px 64px}
+.feat figure{border:5px solid #000}
+.feat video{border-bottom:5px solid #000;aspect-ratio:960/442;object-fit:cover;background:#68625a}
+.feat figcaption{padding:16px 18px 20px;line-height:1.65;font-size:16px}
+.feat>p{grid-column:1/-1}
+
+.give{background:#000;color:#fff;padding-block:clamp(48px,7vw,96px)}
+.give .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.give h2+p{margin:16px 0 26px}
+fieldset{border:0;padding:0;margin:0 0 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+legend{padding:0;margin-bottom:8px}
+fieldset label{position:relative;cursor:pointer}
+fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+fieldset span{display:flex;align-items:center;justify-content:center;min-height:62px;border:3px solid #fff;font-weight:900;font-size:22px}
+fieldset input:checked+span{background:#fff;color:#000}
+fieldset input:focus-visible+span{outline:4px solid #6aa5ff;outline-offset:3px}
+#pay{width:100%;min-height:66px;font-size:21px;margin-bottom:16px}
+#pay[aria-disabled=true]{background:#3a3a3a;cursor:default}
+.paper{background:#fff;color:#000;border:5px solid #fff;position:relative}
+canvas{display:block;width:100%;height:clamp(240px,34vw,400px);touch-action:none;cursor:crosshair}
+.paper div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 6px 4px 14px;border-top:3px solid #000}
+.paper button{flex:none;min-height:44px;padding:0 18px;font:900 15px KakuZen,"Hiragino Sans","Yu Gothic UI",sans-serif;background:#fff;color:#000;border:3px solid #000;cursor:pointer}
+
+.open{padding-block:clamp(48px,6vw,88px)}
+.open .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px clamp(28px,5vw,72px)}
+ol{padding-left:1.5em}li{margin-bottom:12px}li::marker{font-weight:900}
+.open section p+p{margin-top:12px}
+footer{border-top:5px solid #000;padding-block:26px 40px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
+footer img{width:150px;margin-right:auto}
+@media(max-width:820px){
+ .hero,.feat,.give .in,.open .in{grid-template-columns:minmax(0,1fr)}
+ .hero{gap:0}.door{grid-template-columns:minmax(0,1fr)}.door div{justify-items:start}
+ .a,.a>div{clip-path:polygon(0 0,100% 0,100% 93%,0 100%)}
+ .b,.b>div{clip-path:polygon(0 10%,100% 0,100% 100%,0 100%)}
+ .a>div{padding:24px 20px 56px}
+ .b{margin:-24px 0 0}.b img{min-height:0;height:auto;aspect-ratio:1000/740}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+
+<!--nav--><nav class="in" aria-label="ページ"><a href="index.html" aria-current="page">はじめ</a><a href="use.html">使い方</a><a href="why.html">なぜ作ったか</a><a href="manual.html">マニュアル</a></nav><!--/nav-->
+<header class="in hero">
+ <div class="koma a"><div>
+  <h1><img src="img/logo.svg" alt="Kaku" width="3577" height="1478"></h1>
+  <p class="lead">線を1本ずつ残す、<br>漫画とアニメーションの描画ソフト。</p>
+  <div>
+   <div class="go"><a class="btn" data-link="windows" href="#">Windows版をダウンロード</a><a href="#give">寄付で応援する</a></div>
+   <p class="small" style="margin-top:14px">無料です。仕事にも使えます。約1GBあります。<br><a data-link="latest" href="#">Mac版とLinux版（お試し）</a>もあります。</p>
+  </div>
+ </div></div>
+ <div class="koma b"><div><img src="img/hero.jpg" width="1000" height="740" alt="Kakuで描いた漫画のコマ。集中線の中で、髪の短い人物が笑っている"></div></div>
+</header>
+
+<main>
+<div class="in feat">
+ <figure><video src="img/koma.mp4" poster="img/koma.jpg" muted loop playsinline aria-label="コマを横切る線を引くと、コマが2つに割れる録画"></video><figcaption><h3>コマは、線を引くだけで割れる</h3>吹き出しも、セリフも、トーンも、集中線も、同じ紙の上で入れられます。</figcaption></figure>
+ <figure><video src="img/nuru.mp4" poster="img/nuru.jpg" muted loop playsinline aria-label="髪を大きく塗っても線からはみ出さず、線を曲げると塗りもついてくる録画"></video><figcaption><h3>線を曲げると、塗りもついてくる</h3>大きく塗っても、色は線の中だけ。引いた線は、後からいくらでも直せます。</figcaption></figure>
+ <figure><video src="img/ugoku.mp4" poster="img/ugoku.jpg" muted loop playsinline aria-label="2枚の絵のあいだの絵をKakuが作り、人物が動きだす録画"></video><figcaption><h3>あいだの絵を作って、動かす</h3>漫画を描いたその道具で、そのままアニメーションが作れます。</figcaption></figure>
+ <p class="small">録画は公開前の版のもので、早送りしています。</p>
+</div>
+
+<!--why--><section class="in door">
+ <p>「紙に対して鉛筆で描いていた」<wbr>感覚への回帰。</p>
+ <div><a class="btn" href="use.html">使い方を見る</a><a href="why.html">なぜKakuを作ったか</a></div>
+</section><!--/why-->
+<section class="give" id="give"><div class="in">
+ <div>
+  <h2>Kakuを、寄付で応援する</h2>
+  <p>Kakuは無料です。寄付をしても、しなくても、使える機能は同じです。気に入ったら、開発の続きを支えてください。</p>
+  <fieldset><legend>金額</legend>
+   <label><input type="radio" name="yen" id="y300" value="300"><span>300円</span></label>
+   <label><input type="radio" name="yen" id="y1000" value="1000" checked><span>1,000円</span></label>
+   <label><input type="radio" name="yen" id="y3000" value="3000"><span>3,000円</span></label>
+   <label><input type="radio" name="yen" id="y0" value=""><span>自分で決める</span></label>
+  </fieldset>
+  <a class="btn" id="pay" role="button" aria-disabled="true">寄付の受け付けは準備中です</a>
+  <p class="small" id="note">支払いはPayPalの画面で行います。このページは、カード番号や名前を受け取りません。</p>
+ </div>
+ <div class="paper">
+  <canvas id="cv" role="img" aria-label="線を引ける白い紙。選んだ金額で線の太さが変わる"></canvas>
+  <div><span class="small">ここにも描けます。金額を選び直すと、引いた線の太さも変わります。</span><button id="wipe" type="button">消す</button></div>
+ </div>
+</div></section>
+
+<div class="open"><div class="in">
+ <h2>Windowsでの<br>開き方</h2>
+ <section>
+  <ol>
+   <li>ダウンロードしたZIPを右クリックし、「すべて展開」を選びます。</li>
+   <li>「Kaku」フォルダの kaku.exe を開きます。</li>
+   <li>「WindowsによってPCが保護されました」と出たら、「詳細情報」、「実行」の順に押します。発行元を示す有料の署名を付けていないため、この画面が出ます。</li>
+  </ol>
+  <p>描いたものは、すべて描いた人のものです。描いた絵や使い方の記録を、作った人へ自動で送ることはありません。</p>
+  <p>最初の公開版です。大事な作品は、フォルダごと別の場所にも写しておいてください。</p>
+  <p>Mac版とLinux版の入れ方は、<a data-link="latest" href="#">リリースのページ</a>にあります。本物のペンタブではまだ確かめていないので、なくしてもよい絵で試してください。</p>
+  <p style="margin-top:22px"><a class="btn" data-link="windows" href="#">Windows版をダウンロード</a></p>
+ </section>
+</div></div>
+</main>
+
+<footer><div class="in small"><img src="img/logo-small.svg" alt="Kaku ILBZ-0000" width="3609" height="1510"><a data-link="releases" href="#">すべての版と説明</a><a data-link="issues" href="#">不具合を知らせる</a><span>作った人 @illbouze</span></div></footer>
+
+<script>
+// ここだけ直せば、リンクが全部替わります。
+const LINKS={
+  // PayPalのリンク。金額を渡せるリンクなら、金額の所を {yen} と書く。例 https://paypal.me/名前/{yen}JPY
+  // 空のあいだは「準備中」と出る。
+  paypal:'',
+  windows:'https://github.com/illbouze1994/kaku/releases/latest/download/Kaku-windows.zip',
+  latest:'https://github.com/illbouze1994/kaku/releases/latest',
+  releases:'https://github.com/illbouze1994/kaku/releases',
+  issues:'https://github.com/illbouze1994/kaku/issues'
+};
+{
+const $=i=>document.getElementById(i);
+for(const a of document.querySelectorAll('[data-link]'))a.href=LINKS[a.dataset.link];
+
+const yen=()=>document.querySelector('[name=yen]:checked').value;
+const pay=$('pay');
+function button(){
+  if(!LINKS.paypal)return;
+  const y=yen(),passes=LINKS.paypal.includes('{yen}');
+  pay.href=y||!passes?LINKS.paypal.replace('{yen}',y):LINKS.paypal.replace(/\/?\{yen\}(JPY)?/,'');
+  pay.removeAttribute('aria-disabled');pay.removeAttribute('role');
+  pay.textContent=y?Number(y).toLocaleString('ja-JP')+'円をPayPalで寄付する':'PayPalで金額を決めて寄付する';
+  if(!passes)$('note').textContent='金額は、次に開くPayPalの画面で入れます。このページは、カード番号や名前を受け取りません。';
+}
+
+// 紙。線は点の並びで覚えておき、太さだけ後から替える。
+const cv=$('cv'),cx=cv.getContext('2d'),W={300:3,1000:8,3000:20,'':12};
+let lines=[],now=null,sample=true;
+function draw(){
+  const w=cv.clientWidth,h=cv.clientHeight,d=devicePixelRatio||1;
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+  cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,w,h);cx.fillStyle='#000';
+  const base=W[yen()];
+  const all=sample?[wave(w,h)]:lines;
+  for(const l of all)for(let i=0;i<l.length;i++){
+    const [x,y,p]=l[i],[u,v,q]=l[i-1]||l[i],n=Math.max(1,Math.ceil(Math.hypot(x-u,y-v)/1.2));
+    for(let k=1;k<=n;k++){const t=k/n;cx.beginPath();cx.arc(u+(x-u)*t,v+(y-v)*t,Math.max(.5,base*(q+(p-q)*t)/2),0,7);cx.fill()}
+  }
+}
+function wave(w,h){ // 最初から置いてある1本
+  const o=[];for(let i=0;i<=160;i++){const t=i/160;o.push([w*(.1+.8*t)+Math.sin(t*19)*w*.045,h*(.52-.2*Math.sin(t*19+1.4)*(1-t*.5)),Math.min(1,t*5,(1-t)*3)*(.75+.35*Math.sin(t*19))])}return o}
+const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{if(e.button)return;cv.setPointerCapture(e.pointerId);sample=false;now=[[...at(e),.35]];now.id=e.pointerId;lines.push(now);draw()});
+cv.addEventListener('pointermove',e=>{if(!now||e.pointerId!==now.id)return;
+  for(const c of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e]){
+    const [x,y]=at(c),b=now.at(-1),s=Math.hypot(x-b[0],y-b[1]);if(s<1.5)continue;
+    const want=c.pointerType==='pen'&&c.pressure?c.pressure*1.5:1.25-Math.min(.8,s/45);
+    now.push([x,y,b[2]+(want-b[2])*.25])}
+  draw()});
+const up=e=>{if(!now||e.pointerId!==now.id)return;const n=Math.min(8,now.length-1);for(let i=0;i<n;i++)now[now.length-1-i][2]*=(i+1)/(n+1);now=null;draw()};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+$('wipe').addEventListener('click',()=>{lines=[];sample=false;draw()});
+for(const r of document.querySelectorAll('[name=yen]'))r.addEventListener('change',()=>{button();draw()});
+new ResizeObserver(draw).observe(cv);
+button();draw();
+
+// 録画は、見えているあいだだけ動かす。動きを減らす設定なら、再生ボタンを出す。
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const seen=new IntersectionObserver(s=>s.forEach(x=>x.isIntersecting?x.target.play().catch(()=>{x.target.controls=true}):x.target.pause()),{threshold:.3});
+for(const v of document.querySelectorAll('video'))still?v.controls=true:seen.observe(v);
+}
+</script></body></html>
