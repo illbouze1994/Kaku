@@ -1,0 +1,24 @@
+name: 不具合を知らせる / Report a bug
+description: うまく動かなかったことを教えてください
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ここはだれでも読めます。名前、連絡先、見せたくない絵は載せないでください。
+        This page is public. Please do not post personal details or private drawings.
+  - type: textarea
+    id: what
+    attributes:
+      label: 何をしたら、どうなりましたか / What did you do, and what happened?
+    validations:
+      required: true
+  - type: input
+    id: pc
+    attributes:
+      label: Windowsの版と、ペンタブレットの機種 / Windows version and pen tablet
+      placeholder: Windows 11、Wacom Intuos Pro
+  - type: textarea
+    id: log
+    attributes:
+      label: 「うまくいかなかったこと」の記録 / Error log
+      description: 貼る前に、C:\Users\ の後の名前と、作品の名前を消してください。 / Remove your user name after C:\Users\ and the names of your works first.
