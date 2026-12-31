@@ -28,7 +28,12 @@
 
 **Mac and Linux (trial)**
 
-The files and install steps will be on the release page.
+- **Mac:** open `Kaku-mac.zip`, move `Kaku.app` to Applications and open it. If macOS blocks it, go to System Settings > Privacy & Security and click Open Anyway.
+- **Ubuntu, Debian:** `sudo apt install ./kaku-amd64.deb`
+- **Arch, CachyOS:** `sudo pacman -U ./kaku-x86_64.pkg.tar.zst`
+- **Other Linux:** extract `Kaku-linux-x86_64.tar.gz` and run `入れる.sh` inside it.
+
+AI picture search and voice commands also need `Kaku-models.tar`, and video needs `ffmpeg`. The steps are on the release page.
 
 **Draw a page**
 
@@ -80,6 +85,12 @@ The full text is in [Why I made Kaku](https://illbouze1994.github.io/Kaku/why.ht
 
 Kaku is free, including for commercial work. Everything you draw belongs to you. You may not sell Kaku itself or distribute a modified copy. The full terms are in Japanese in [使用条件.txt](使用条件.txt).
 Terms for third-party components are in [NOTICE.md](NOTICE.md), [kaku-LICENSES.txt](kaku-LICENSES.txt) and [kaku-model-LICENSES.txt](kaku-model-LICENSES.txt).
+
+## Using Kaku commercially
+
+If you use Kaku in commercial work, we would be glad to see the Kaku logo ([black](images/logo-black.svg), [white](images/logo-white.svg)) in it. This is a request, not a requirement.
+
+For customization to suit your production, write to [illbouze@bridges-association.jp](mailto:illbouze@bridges-association.jp).
 
 ## Support Kaku
 
