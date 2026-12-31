@@ -83,7 +83,11 @@ canvas{display:block;width:100%;height:clamp(260px,34vw,460px);touch-action:none
 .open h2{font-size:clamp(30px,3.6vw,54px)}
 ol{padding-left:1.5em}li{margin-bottom:12px}li::marker{font-weight:900}
 .open section p+p{margin-top:12px}
-.credit{padding-bottom:48px}.credit p{max-width:62em}.credit p+p{margin-top:10px}
+.os{display:grid;gap:34px}.os h3{font-size:24px;margin-bottom:10px}
+dl{margin:0}dt{font-weight:900}dd{margin:2px 0 14px}code{font:500 15px/1.6 ui-monospace,Consolas,Menlo,monospace;background:#f1f1f1;padding:4px 8px;display:inline-block;overflow-wrap:anywhere}
+.logos{display:grid;grid-template-columns:1fr 1fr}.logos img{background:#fff;padding:14%}.logos img+img{filter:invert(1)}
+.mail{font-weight:900;font-size:clamp(18px,1.6vw,23px)}
+.credit{padding-block:40px 48px}.credit p{max-width:62em}.credit p+p{margin-top:10px}
 footer{background:#000;color:#fff;padding-block:28px 40px}
 footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}
 footer img{width:150px;margin-right:auto;filter:invert(1)}
@@ -174,17 +178,36 @@ footer img{width:150px;margin-right:auto;filter:invert(1)}
  </div>
 </div></section>
 
-<div class="open"><div class="in">
- <h2>Windowsでの<br>開き方</h2>
- <section>
-  <ol>
-   <li>ダウンロードしたZIPを右クリックし、「すべて展開」を選びます。</li>
+<div class="open" id="open"><div class="in">
+ <h2>開き方</h2>
+ <section class="os">
+  <div><h3>Windows</h3><ol>
+   <li>ZIPを右クリックし、「すべて展開」を選びます。</li>
    <li>「Kaku」フォルダの kaku.exe を開きます。</li>
    <li>「WindowsによってPCが保護されました」と出たら、「詳細情報」、「実行」の順に押します。</li>
-  </ol>
-  <p style="margin-top:22px"><a class="btn" data-link="windows">ダウンロードは準備中です</a></p>
+  </ol></div>
+  <div><h3>Mac（お試し）</h3><ol>
+   <li>ZIPを開き、Kaku.app を「アプリケーション」へ移して開きます。</li>
+   <li>止められたら、システム設定の「プライバシーとセキュリティ」で「このまま開く」を押します。</li>
+  </ol></div>
+  <div><h3>Linux（お試し）</h3><dl>
+   <dt>Ubuntu、Debian</dt><dd><code>sudo apt install ./kaku-amd64.deb</code></dd>
+   <dt>Arch、CachyOS</dt><dd><code>sudo pacman -U ./kaku-x86_64.pkg.tar.zst</code></dd>
+   <dt>そのほか</dt><dd>tar.gz を展開し、中の 入れる.sh を動かします。</dd>
+  </dl></div>
+  <p class="small">MacとLinuxのファイルは、<a data-link="latest">リリースのページ</a>にあります。AIの絵探しと声の指示に Kaku-models.tar、動画に ffmpeg も要ります。</p>
+  <p><a class="btn" data-link="windows">ダウンロードは準備中です</a></p>
  </section>
 </div></div>
+
+<section class="band momo work" id="work"><div class="in">
+ <div><h2>仕事で<wbr>使うとき</h2>
+  <p>商業の作品で使ったときは、このロゴを載せてもらえるとうれしいです。強制ではありません。</p>
+  <p><a class="btn" href="logo/Kaku-logo.zip" download>ロゴを保存する</a></p>
+  <p>作品や現場に合わせた細かいカスタマイズの相談は、こちらへどうぞ。<br><a class="mail" href="mailto:illbouze@bridges-association.jp">illbouze@<wbr>bridges-association.jp</a></p></div>
+ <div class="logos"><img src="img/logo.svg" alt="Kakuのロゴ、黒" width="3577" height="1478"><img src="img/logo.svg" alt="Kakuのロゴ、白" width="3577" height="1478"></div>
+</div></section>
+
 <section class="in small credit" id="credit"><p>使った絵と写真: チャールズ・ダナ・ギブソン（1867–1944）「The Eternal Question」1903年ごろ。「鳥獣人物戯画」甲巻、12–13世紀（<a href="https://commons.wikimedia.org/wiki/File:Chouju_sumou.jpg">写真</a>）。エドワード・マイブリッジ（1830–1904）「The Horse in Motion」1878年（<a href="https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion.jpg">写真</a>）。</p></section>
 </main>
 
