@@ -54,7 +54,7 @@ Your work is saved automatically. Press Ctrl+Z to undo.
 
 ![Bending a line of the hair moves the hair color with it](images/nuru.gif)
 
-**Animate with the same tools.** Kaku can make the in-between drawings from the ones before and after.
+**Animate with the same tools.** Draw the in-betweens yourself, let an AI draw them, or start from ones generated between your two drawings. You can fix every line afterwards.
 
 ![A character moving through in-between drawings](images/ugoku.gif)
 
@@ -62,7 +62,7 @@ Your work is saved automatically. Press Ctrl+Z to undo.
 - **Import:** CLIP STUDIO PAINT files (.clip), PSD, images and PDF. Scanned line art can be turned into editable lines.
 - **Read lines from a camera or video:** point a camera at your hand as you draw on paper, or load a video of drawing, and Kaku brings the lines in, in the order they were drawn.
 - **Export:** PNG, TIFF, PSD, PDF, EPUB, SVG, MP4, GIF and more.
-- **Connect an AI:** AI apps such as Claude Desktop can look at your page and draw lines on it.
+- **Connect an AI:** AI apps such as Claude Desktop can look at your page and draw lines on it. Whether to use it, and which lines stay, is always up to the artist.
 - **Draw together:** two PCs on the same Wi-Fi can draw on the same page.
 
 ## Core concept
