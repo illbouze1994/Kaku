@@ -63,7 +63,7 @@ Your work is saved automatically. Press Ctrl+Z to undo.
 - **Try another version:** draw an alternative while keeping the current drawing.
 - **Import:** CLIP STUDIO PAINT files (.clip), PSD, images and PDF. Scanned line art can be turned into editable lines.
 - **Read lines from a camera or video:** point a camera at your hand as you draw on paper, or load a video of drawing, and Kaku brings the lines in, in the order they were drawn.
-- **Export:** PNG, TIFF, PSD, PDF, EPUB, SVG, MP4, GIF and more.
+- **Export:** PNG, TIFF, PSD, PDF, EPUB, SVG, MP4, GIF and more. MP4 needs `ffmpeg` installed separately.
 - **Connect an AI:** AI apps such as Claude Desktop can look at your page and draw lines on it. Whether to use it, and which lines stay, is always up to the artist.
 - **Draw together:** two PCs on the same Wi-Fi can draw on the same page.
 

@@ -1,0 +1,75 @@
+# 別々の場所にある2台で、公開する前のKakuを動かし、「離れた相手とつなぐ」が本物のインターネットで動くかを試す。手で動かすときだけ流れる。
+# 試すものと台本は非公開の置き場から取る。ここに出すのは、合否と時間と、直接つながったか中継を通ったかだけ。
+# 招待の文字は、台本を持つもう1台だけが開ける暗号にして渡し、1回使うと無効になる。番地(IP)は、どこにも出さない。
+name: 離れた2台をつなぐ
+on:
+  workflow_dispatch:
+    inputs:
+      pair:
+        description: 招く側と、招かれる側
+        type: choice
+        options: [mac-win, mac-linux, linux-win]
+permissions: {}
+concurrency: far-${{ inputs.pair }}
+env:
+  KIT: 374e6a8fe9185b76867315b1964cc4eba5b68923
+jobs:
+  two:
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [host, guest]
+    name: ${{ inputs.pair }} ${{ matrix.side }}
+    runs-on: ${{ fromJSON('{"mac":"macos-15","linux":"ubuntu-24.04","win":"windows-2025"}')[matrix.side == 'host' && (startsWith(inputs.pair, 'mac') && 'mac' || 'linux') || (endsWith(inputs.pair, 'win') && 'win' || 'linux')] }}
+    timeout-minutes: 55
+    permissions:
+      actions: read # もう1台が置いた、暗号にした招待を受け取るため
+    env:
+      LC_ALL: ${{ matrix.side == 'guest' && endsWith(inputs.pair, 'win') && 'C.UTF-8' || '' }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: 試すものを取る
+        env:
+          TOKEN: ${{ secrets.KAKU_SOURCE_TOKEN }}
+        run: |
+          [ -n "$TOKEN" ] || { echo "鍵が入っていません"; exit 1; }
+          b=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\r\n'); echo "::add-mask::$b"; unset TOKEN
+          export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $b" GIT_CONFIG_KEY_1=core.autocrlf GIT_CONFIG_VALUE_1=false
+          at=1; { git init -q kit && git -C kit fetch -q --depth 1 https://github.com/illbouze1994/kaku-source "$KIT" && git -C kit checkout -q FETCH_HEAD && at=2 && bash kit/遠く/取る.sh; } >/dev/null 2>&1 || { echo "取れませんでした($at)"; exit 1; }
+      - name: 招く(始める)
+        if: matrix.side == 'host'
+        run: |
+          nohup bash kit/遠く/流す.sh 招く "$PWD/letter" >host.log 2>/dev/null </dev/null & p=$!; echo $p >pid
+          for _ in $(seq 600); do [ -f letter ] && break; kill -0 $p 2>/dev/null || break; sleep 1; done
+          [ -f letter ] || { cat host.log; exit 1; }
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: matrix.side == 'host'
+        with:
+          name: letter
+          path: letter
+          retention-days: 1
+      - name: 招く(終わりまで)
+        if: matrix.side == 'host'
+        run: |
+          p=$(cat pid); while kill -0 $p 2>/dev/null; do sleep 2; done; cat host.log; tail -1 host.log | grep -q 全部合格
+      - name: 招かれる
+        if: matrix.side == 'guest'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for _ in $(seq 360); do gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n letter -D 届いた >/dev/null 2>&1 && break; sleep 5; done; unset GH_TOKEN
+          [ -f 届いた/letter ] || { echo "招待が届きません"; exit 1; }
+          bash kit/遠く/流す.sh 招かれる "$PWD/届いた/letter" 2>/dev/null
+      - name: くわしい記録を暗号にする
+        if: always()
+        run: bash kit/包む.sh "$PWD/record.bin" >/dev/null 2>&1 || echo "記録を残せませんでした"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: record-${{ matrix.side }}
+          path: record.bin
+          if-no-files-found: ignore
+          retention-days: 3
