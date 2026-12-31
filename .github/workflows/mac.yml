@@ -7,7 +7,7 @@ on:
       what:
         description: 試す所。落ちた所だけをやり直せる
         type: choice
-        options: [all, arm-start, arm-ops, arm-camera, arm-parts, arm-blender, intel-start, intel-ops, intel-parts]
+        options: [all, arm-start, arm-ops, arm-colour, arm-camera, arm-parts, arm-blender, intel-start, intel-ops, intel-colour, intel-parts]
       numbers:
         description: opsでやり直す番号(例 3 14)。空なら全部
         default: ""
@@ -19,13 +19,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        what: ${{ fromJSON(inputs.what == 'all' && '["arm-start","arm-ops","arm-camera","arm-parts","arm-blender","intel-start","intel-ops","intel-parts"]' || format('["{0}"]', inputs.what)) }}
+        what: ${{ fromJSON(inputs.what == 'all' && '["arm-start","arm-ops","arm-colour","arm-camera","arm-parts","arm-blender","intel-start","intel-ops","intel-colour","intel-parts"]' || format('["{0}"]', inputs.what)) }}
     name: ${{ matrix.what }}
     runs-on: ${{ startsWith(matrix.what, 'arm') && 'macos-15' || 'macos-15-intel' }}
     timeout-minutes: 60
     env:
       WHAT: ${{ matrix.what }}
-      KIT: 3eb96132e0bfa66a868cef78b2923918622ec5c5
+      KIT: a08d8555a2464424c74abe82a06c1b5b71c0ab07
     steps:
       - name: 試すものを取る
         env:

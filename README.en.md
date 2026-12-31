@@ -54,7 +54,7 @@ Your work is saved automatically. Press Ctrl+Z to undo.
 
 ![A photo of an old scroll turns into lines, and the frog's belly line is pulled out](images/sen.gif)
 
-**A single drawing can move.** Pin the drawing and pull, or apply 「なびく」 (Flutter) to the hair. Kaku can also make the drawings between two of yours.
+**A single drawing can move.** Pin the drawing and pull, or apply 「なびく」 (Flutter) to the hair. Draw the in-betweens yourself, let an AI draw them, or start from ones generated between your two drawings. You can fix every line afterwards.
 
 ![A pinned frog throws a hare into the air](images/ugoku.gif)
 
@@ -64,7 +64,7 @@ Your work is saved automatically. Press Ctrl+Z to undo.
 - **Import:** CLIP STUDIO PAINT files (.clip), PSD, images and PDF. Scanned line art can be turned into editable lines.
 - **Read lines from a camera or video:** point a camera at your hand as you draw on paper, or load a video of drawing, and Kaku brings the lines in, in the order they were drawn.
 - **Export:** PNG, TIFF, PSD, PDF, EPUB, SVG, MP4, GIF and more.
-- **Connect an AI:** AI apps such as Claude Desktop can look at your page and draw lines on it.
+- **Connect an AI:** AI apps such as Claude Desktop can look at your page and draw lines on it. Whether to use it, and which lines stay, is always up to the artist.
 - **Draw together:** two PCs on the same Wi-Fi can draw on the same page.
 
 ## Core concept
