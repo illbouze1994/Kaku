@@ -10,6 +10,7 @@
 <p align="center">
   <b>Downloads are coming soon</b> (final testing in progress) |
   <a href="https://illbouze1994.github.io/Kaku/">Website (Japanese)</a> |
+  <a href="https://github.com/sponsors/illbouze1994">Sponsor</a> |
   <a href="README.md">日本語</a>
 </p>
 
@@ -80,6 +81,10 @@ The full text is in [Why I made Kaku](https://illbouze1994.github.io/Kaku/why.ht
 
 Kaku is free, including for commercial work. Everything you draw belongs to you. You may not sell Kaku itself or distribute a modified copy. The full terms are in Japanese in [使用条件.txt](使用条件.txt).
 Terms for third-party components are in [NOTICE.md](NOTICE.md), [kaku-LICENSES.txt](kaku-LICENSES.txt) and [kaku-model-LICENSES.txt](kaku-model-LICENSES.txt).
+
+## Support Kaku
+
+If you like Kaku, you can support its development through [GitHub Sponsors](https://github.com/sponsors/illbouze1994). Every feature is available to everyone, whether or not you sponsor.
 
 ## Found a bug?
 

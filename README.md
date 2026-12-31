@@ -10,6 +10,7 @@
 <p align="center">
   <b>ダウンロードは準備中です</b>（最後の試験をしています）　|　
   <a href="https://illbouze1994.github.io/Kaku/">紹介のページ</a>　|　
+  <a href="https://github.com/sponsors/illbouze1994">応援する</a>　|　
   <a href="README.en.md">English</a>
 </p>
 
@@ -78,6 +79,10 @@ Kakuにおいて、線を直すとき、元の線そのものが変わるので�
 
 無料で、仕事にも使えます。描いたものは、すべて描いた人のものです。くわしくは[使用条件.txt](使用条件.txt)にあります。
 ほかの人が作った部品の条件は、[NOTICE.md](NOTICE.md)、[kaku-LICENSES.txt](kaku-LICENSES.txt)、[kaku-model-LICENSES.txt](kaku-model-LICENSES.txt)にあります。
+
+## 応援する
+
+Kakuを気に入ったら、[GitHub Sponsors](https://github.com/sponsors/illbouze1994)から開発を応援できます。応援しても、しなくても、使える機能は同じです。
 
 ## 不具合を見つけたら
 
