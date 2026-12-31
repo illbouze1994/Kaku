@@ -12,7 +12,7 @@ on:
 permissions: {}
 concurrency: far-${{ inputs.pair }}
 env:
-  KIT: 094b495342fa8998344243cba9a4333dfd6cca23
+  KIT: 90fdb7e0a9ff1270fb8fd9119dd8544830701baf
 jobs:
   two:
     if: github.ref == 'refs/heads/main'
