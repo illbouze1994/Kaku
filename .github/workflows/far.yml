@@ -12,7 +12,7 @@ on:
 permissions: {}
 concurrency: far-${{ inputs.pair }}
 env:
-  KIT: c54d336294dd5a4d386ade9b4ba49d3a2c60a1eb
+  KIT: 505285edc75b0ba7f55e9fa5c30e68b49e113594
 jobs:
   two:
     if: github.ref == 'refs/heads/main'
@@ -36,7 +36,7 @@ jobs:
           [ -n "$TOKEN" ] || { echo "鍵が入っていません"; exit 1; }
           b=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\r\n'); echo "::add-mask::$b"; unset TOKEN
           export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $b" GIT_CONFIG_KEY_1=core.autocrlf GIT_CONFIG_VALUE_1=false
-          { git init -q kit && git -C kit fetch -q --depth 1 https://github.com/illbouze1994/kaku-source "$KIT" && git -C kit checkout -q FETCH_HEAD && kit/遠く/取る.sh; } >/dev/null 2>&1 || { echo "取れませんでした"; exit 1; }
+          at=1; { git init -q kit && git -C kit fetch -q --depth 1 https://github.com/illbouze1994/kaku-source "$KIT" && git -C kit checkout -q FETCH_HEAD && at=2 && kit/遠く/取る.sh; } >/dev/null 2>&1 || { echo "取れませんでした($at)"; exit 1; }
       - name: 招く(始める)
         if: matrix.side == 'host'
         run: |
