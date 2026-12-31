@@ -1,0 +1,20 @@
+# KAKU_SOURCE_TOKEN が使えるかだけを確かめる。鍵の中身は出さない。
+name: 鍵を確かめる
+on: workflow_dispatch
+permissions: {}
+jobs:
+  key:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - env:
+          TOKEN: ${{ secrets.KAKU_SOURCE_TOKEN }}
+        run: |
+          case "$TOKEN" in "") echo "鍵がない"; exit 1 ;; github_pat_*) echo "形: 細かい鍵" ;; ghp_*) echo "形: 古い形の鍵" ;; *) echo "形: 鍵ではない文字" ;; esac
+          case "$TOKEN" in *[!A-Za-z0-9_]*) echo "余分な文字が混ざっている" ;; esac
+          ask() { printf 'header = "Authorization: Bearer %s"\n' "$TOKEN" | curl -s -o /dev/null -w '%{http_code}' -K - "https://api.github.com/$1"; }
+          echo "鍵が生きているか(200なら生きている): $(ask user)"
+          a=$(ask repos/illbouze1994/kaku-source); echo "置き場が見えるか(200なら見える): $a"
+          b=$(ask repos/illbouze1994/kaku-source/contents); echo "中身を読めるか(200なら読める): $b"
+          [ "$b" = 200 ]
