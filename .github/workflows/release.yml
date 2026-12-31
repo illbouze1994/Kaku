@@ -10,7 +10,7 @@ on:
         type: choice
         options: [試す, 置く]
       tag:
-        description: "リリースの番号(例 v0.1.0)"
+        description: "リリースの番号(例 v1.0.0)"
         required: true
       version:
         description: "Windows版のKakuの版(例 7ff1e9f)"
