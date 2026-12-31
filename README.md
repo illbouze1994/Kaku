@@ -26,7 +26,12 @@
 
 **MacとLinuxで開く（お試し）**
 
-入れ方は、リリースのページに書きます。
+- **Mac:** `Kaku-mac.zip` を開き、`Kaku.app` を「アプリケーション」へ移して開きます。止められたら、システム設定の「プライバシーとセキュリティ」で「このまま開く」を押します。
+- **Ubuntu、Debian:** `sudo apt install ./kaku-amd64.deb`
+- **Arch、CachyOS:** `sudo pacman -U ./kaku-x86_64.pkg.tar.zst`
+- **そのほかのLinux:** `Kaku-linux-x86_64.tar.gz` を展開し、中の `入れる.sh` を動かします。
+
+AIの絵探しと声の指示には `Kaku-models.tar`、動画には `ffmpeg` も要ります。入れ方は、リリースのページにあります。
 
 **描く**
 
@@ -80,6 +85,12 @@ Kakuにおいて、線を直すとき、元の線そのものが変わるので�
 
 無料で、仕事にも使えます。描いたものは、すべて描いた人のものです。くわしくは[使用条件.txt](使用条件.txt)にあります。
 ほかの人が作った部品の条件は、[NOTICE.md](NOTICE.md)、[kaku-LICENSES.txt](kaku-LICENSES.txt)、[kaku-model-LICENSES.txt](kaku-model-LICENSES.txt)にあります。
+
+## 仕事で使うとき
+
+商業の作品で使ったときは、Kakuのロゴ（[黒](images/logo-black.svg)、[白](images/logo-white.svg)）を載せてもらえるとうれしいです。強制ではありません。
+
+作品や現場に合わせた細かいカスタマイズの相談は、[illbouze@bridges-association.jp](mailto:illbouze@bridges-association.jp) へどうぞ。
 
 ## 応援する
 
