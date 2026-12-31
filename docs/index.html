@@ -93,8 +93,8 @@ footer img{width:150px;margin-right:auto}
   <h1><img src="img/logo.svg" alt="Kaku" width="3577" height="1478"></h1>
   <p class="lead">線を1本ずつ残す、<br>漫画とアニメーションの描画ソフト。</p>
   <div>
-   <div class="go"><a class="btn" data-link="windows" href="#">Windows版をダウンロード</a><a href="#give">寄付で応援する</a></div>
-   <p class="small" style="margin-top:14px">無料です。仕事にも使えます。約1GBあります。<br><a data-link="latest" href="#">Mac版とLinux版（お試し）</a>もあります。</p>
+   <div class="go"><a class="btn" data-link="windows">ダウンロードは準備中です</a><a href="#give">寄付で応援する</a></div>
+   <p class="small" style="margin-top:14px">無料です。仕事にも使えます。約1GBあります。<br><a data-link="latest">Mac版とLinux版（お試し）</a>もあります。</p>
   </div>
  </div></div>
  <div class="koma b"><div><img src="img/hero.jpg" width="1000" height="740" alt="Kakuで描いた漫画のコマ。集中線の中で、髪の短い人物が笑っている"></div></div>
@@ -141,8 +141,8 @@ footer img{width:150px;margin-right:auto}
   </ol>
   <p>描いたものは、すべて描いた人のものです。描いた絵や使い方の記録を、作った人へ自動で送ることはありません。</p>
   <p>最初の公開版です。大事な作品は、フォルダごと別の場所にも写しておいてください。</p>
-  <p>Mac版とLinux版の入れ方は、<a data-link="latest" href="#">リリースのページ</a>にあります。本物のペンタブではまだ確かめていないので、なくしてもよい絵で試してください。</p>
-  <p style="margin-top:22px"><a class="btn" data-link="windows" href="#">Windows版をダウンロード</a></p>
+  <p>Mac版とLinux版の入れ方は、<a data-link="latest">リリースのページ</a>にあります。本物のペンタブではまだ確かめていないので、なくしてもよい絵で試してください。</p>
+  <p style="margin-top:22px"><a class="btn" data-link="windows">ダウンロードは準備中です</a></p>
  </section>
 </div></div>
 </main>
@@ -166,9 +166,8 @@ const LINKS={
 const $=i=>document.getElementById(i);
 for(const a of document.querySelectorAll('[data-link]')){
   const k=a.dataset.link;
-  if(LINKS.ready||k==='issues'||k==='releases'){a.href=LINKS[k];continue}
+  if(LINKS.ready||k==='issues'||k==='releases'){a.href=LINKS[k];if(k==='windows')a.textContent='Windows版をダウンロード';continue}
   a.removeAttribute('href');a.setAttribute('role','link');a.setAttribute('aria-disabled','true');
-  if(k==='windows')a.textContent='ダウンロードは準備中です';
 }
 
 const yen=()=>document.querySelector('[name=yen]:checked').value;
