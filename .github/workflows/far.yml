@@ -22,7 +22,7 @@ jobs:
         side: [host, guest]
     name: ${{ inputs.pair }} ${{ matrix.side }}
     runs-on: ${{ fromJSON('{"mac":"macos-15","linux":"ubuntu-24.04","win":"windows-2025"}')[matrix.side == 'host' && (startsWith(inputs.pair, 'mac') && 'mac' || 'linux') || (endsWith(inputs.pair, 'win') && 'win' || 'linux')] }}
-    timeout-minutes: 45
+    timeout-minutes: 55
     permissions:
       actions: read # もう1台が置いた、暗号にした招待を受け取るため
     env:
@@ -38,7 +38,7 @@ jobs:
           [ -n "$TOKEN" ] || { echo "鍵が入っていません"; exit 1; }
           b=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\r\n'); echo "::add-mask::$b"; unset TOKEN
           export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $b" GIT_CONFIG_KEY_1=core.autocrlf GIT_CONFIG_VALUE_1=false
-          at=1; { git init -q kit && git -C kit fetch -q --depth 1 https://github.com/illbouze1994/kaku-source "$KIT" && git -C kit checkout -q FETCH_HEAD && at=2 && bash kit/遠く/取る.sh; } >/dev/null 2>&1 || { echo "取れませんでした($at)"; ls kit 2>/dev/null | wc -l; [ -f kit/遠く/取る.sh ]; echo "見える $?"; tail -3 kit/出/取る.txt | cut -c1-200; exit 1; }
+          at=1; { git init -q kit && git -C kit fetch -q --depth 1 https://github.com/illbouze1994/kaku-source "$KIT" && git -C kit checkout -q FETCH_HEAD && at=2 && bash kit/遠く/取る.sh; } >/dev/null 2>&1 || { echo "取れませんでした($at)"; exit 1; }
       - name: 招く(始める)
         if: matrix.side == 'host'
         run: |
@@ -60,7 +60,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for _ in $(seq 120); do gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n letter -D 届いた >/dev/null 2>&1 && break; sleep 5; done; unset GH_TOKEN
+          for _ in $(seq 360); do gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n letter -D 届いた >/dev/null 2>&1 && break; sleep 5; done; unset GH_TOKEN
           [ -f 届いた/letter ] || { echo "招待が届きません"; exit 1; }
           bash kit/遠く/流す.sh 招かれる "$PWD/届いた/letter" 2>/dev/null
       - name: くわしい記録を暗号にする
