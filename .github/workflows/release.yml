@@ -1,0 +1,78 @@
+# 配布物を調べて、合格したら下書きのリリースに置く。公開のボタンは人が押す。
+# ここの記録はだれでも読める。出すのは、合否、件数、配るファイルの名前とsha256だけ。
+# ソースと材料は非公開の置き場から読む。artifactとcacheには何も置かない。
+name: 配布物を調べて下書きに置く
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "試すは、検査だけして下書きを変えない"
+        type: choice
+        options: [試す, 置く]
+      tag:
+        description: "リリースの番号(例 v0.1.0)"
+        required: true
+      version:
+        description: "Windows版のKakuの版(例 7ff1e9f)"
+        required: true
+      exe_sha256:
+        description: "Windowsの試験に合格した kaku.exe のsha256"
+        required: true
+      zip_sha256:
+        description: "手元の検査に合格した Kaku-windows.zip のsha256"
+        required: true
+      tested:
+        description: "試験がすべて終わって合格した(外すと、下書きに「公開しない」と書く)"
+        type: boolean
+        default: false
+permissions: {}
+concurrency: release
+defaults:
+  run:
+    shell: bash
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write # 下書きのリリースに置くため
+    steps:
+      - name: 材料を取る
+        env:
+          SOURCE_TOKEN: ${{ secrets.KAKU_SOURCE_TOKEN }}
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          [ -n "$SOURCE_TOKEN" ] || { echo "鍵 KAKU_SOURCE_TOKEN がありません"; exit 1; }
+          # 鍵は、gitに聞かれたときだけ渡す。設定にも、置き場の写しにも残さない。
+          export GIT_ASKPASS="$RUNNER_TEMP/ask"
+          # shellcheck disable=SC2016
+          printf '#!/bin/sh\necho "$SOURCE_TOKEN"\n' > "$GIT_ASKPASS"
+          chmod +x "$GIT_ASKPASS"
+          for branch in main parts parts-mac-linux; do
+            git clone -q --depth 1 --branch "$branch" https://x-access-token@github.com/illbouze1994/kaku-source "$RUNNER_TEMP/kaku/$branch" > /dev/null 2>&1 \
+              || { echo "材料を取れませんでした。鍵の期限と、読める置き場を見てください"; exit 1; }
+            rm -rf "$RUNNER_TEMP/kaku/$branch/.git"
+          done
+          echo "材料を取りました"
+      - name: 検査の道具と、最新のウイルスの一覧を入れる
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq clamav zstd binutils
+          sudo systemctl stop clamav-freshclam || true
+          sudo freshclam
+          GOBIN="$RUNNER_TEMP/bin" go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.8.1
+      - name: 調べる
+        env:
+          VERSION: ${{ inputs.version }}
+          EXE: ${{ inputs.exe_sha256 }}
+          ZIP: ${{ inputs.zip_sha256 }}
+        run: bash "$RUNNER_TEMP/kaku/main/検査/公開側のCI.sh" 調べる 2> /dev/null
+      - name: 下書きのリリースに置く
+        if: inputs.what == '置く'
+        env:
+          TAG: ${{ inputs.tag }}
+          VERSION: ${{ inputs.version }}
+          TESTED: ${{ inputs.tested }}
+          GH_TOKEN: ${{ github.token }}
+        run: bash "$RUNNER_TEMP/kaku/main/検査/公開側のCI.sh" 置く 2> /dev/null
