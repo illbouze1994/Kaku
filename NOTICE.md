@@ -102,8 +102,11 @@ This software is based in part on the work of the Independent JPEG Group.
 
 ## 紹介に使った絵
 
-紹介ページ(`docs/`)とREADMEの録画には、保護期間が終わった次の絵と映像を使っています。絵はKakuで線を取り込み、蛙と兎には色を足しました。映像は、Kakuで上からなぞりました。
+紹介ページ(`docs/`)とREADMEの録画には、保護期間が終わった次の絵と映像を使っています。絵はKakuで線を取り込み、蛙と兎には色を足しました。踊りの映像と「リトル・ニモ」は、Kakuで上からなぞりました。
 
 - チャールズ・ダナ・ギブソン(Charles Dana Gibson、1867-1944)「The Eternal Question」1903年ごろ
 - 作者不詳「鳥獣人物戯画」甲巻、12-13世紀。写真は https://commons.wikimedia.org/wiki/File:Chouju_sumou.jpg
 - ウィリアム・K・L・ディクソン(William K. L. Dickson、1860-1935)、ウィリアム・ハイス(William Heise、1847ごろ-1910)「Annabelle Serpentine Dance」1895年。映像は https://commons.wikimedia.org/wiki/File:Serpentine_Dance_(1895)_-_yt.webm
+- ウィンザー・マッケイ(Winsor McCay、1870ごろ-1934)「Little Nemo in Slumberland」1908年7月26日。絵は https://commons.wikimedia.org/wiki/File:Little_Nemo_Walking_Bed_detail.jpg
+
+独り言の録画の声は、VOICEVOX:玄野武宏 です。

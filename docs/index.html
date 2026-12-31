@@ -50,6 +50,7 @@ nav a[aria-current]{font-weight:900}
 .wide .in{grid-template-columns:minmax(0,1fr)}
 .wide .head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px clamp(28px,4.5vw,80px);align-items:end}
 .wide .head p{margin:0 0 .4em}
+.oto{display:block;margin-top:12px;min-height:44px;padding:0 20px;font:900 15px KakuZen,"Hiragino Sans","Yu Gothic UI",sans-serif;background:#fff;color:#000;border:0;cursor:pointer}
 .pair .in{grid-template-columns:1fr 1fr;align-items:start;gap:clamp(48px,6vw,96px) clamp(24px,3.4vw,56px)}
 .pair h3{margin-top:22px}.pair p{margin-top:8px}
 .pair video,.edge{outline:2px solid #000}
@@ -119,12 +120,20 @@ footer img{width:150px;margin-right:auto;filter:invert(1)}
  <video src="film/cam.mp4" poster="film/cam.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="紙に鉛筆とペンで描く手元の映像から、線が1本ずつKakuの紙に入る録画"></video>
 </div></section>
 <section class="band midori wide"><div class="in">
- <div class="head"><h2>ひとつの動きから、<wbr>漫画も、アニメも。</h2><p>写真や動画を下敷きにして、上から描けます。間の絵は、Kakuが作ります。</p></div>
+ <div class="head"><h2>ひとつの動きから、<wbr>漫画も、アニメも。</h2><p>写真や動画を下敷きにして、上から描けます。間の絵は、自分で描いても、AIに描かせても、前と次の絵から起こしても。</p></div>
  <video src="film/ref.mp4" poster="film/ref.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="1895年の踊りの映像を原稿の隣に置き、1枚をコマに敷いてペンでなぞり、集中線とセリフを入れて漫画にする。続けて、同じ映像を下敷きに12枚を描き、間の絵を作らせて、踊る線画のアニメにする録画"></video>
 </div></section>
 <section class="band momo wide"><div class="in">
  <div class="head"><h2>コマの形も、<br>セリフの言語も、後から。</h2><p>日本語版と英語版を、1つのファイルで。</p></div>
  <video src="film/lang.mp4" poster="film/lang.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="コマの角を引いて斜めにし、集中線を入れ、セリフを日本語と英語で切り替える録画"></video>
+</div></section>
+<section class="band kuro wide"><div class="in">
+ <div class="head"><h2>描きながらの<wbr>独り言も、残る。</h2><p>録音と文字で残り、押すと聞けます。声は外へ送りません。<button class="oto" type="button" aria-pressed="false">音を出す</button></p></div>
+ <video id="koe" src="film/koe.mp4" poster="film/koe.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="「この袖もっと膨らませたいな」などとつぶやきながら踊り子を描くと、言葉が文字で並ぶ。1つを押すと録音が流れ、次のページにその子を描く録画。音声つき"></video>
+</div></section>
+<section class="band midori wide"><div class="in">
+ <div class="head"><h2>ひとつの紙に、<wbr>ふたりで描く。</h2><p>左の人は人物、右の人は街とトーン。描いた線は、すぐ相手の紙にも出ます。</p></div>
+ <video src="film/futari-loop.mp4" poster="film/futari-loop.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="左右に並んだ2台のKakuの画面。左の人がベッドと2人の子を、右の人が街とトーンを同時に描き、どちらの画面にも同じ漫画ができていく録画"></video>
 </div></section>
 <section class="band kuro"><div class="in">
  <div><h2>髪を引く。<wbr>なびく。</h2><p>描き足しは、なし。</p></div>
@@ -143,7 +152,7 @@ footer img{width:150px;margin-right:auto;filter:invert(1)}
  <video src="film/kud.mp4" poster="film/kud.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="絵の上を引くと、蛙と兎が破片に砕け、次にねじれ、ふくらみ、波打つ録画"></video>
 </div></section>
 <section class="band momo"><div class="in">
- <div><h2>別の案を、<wbr>捨てずに残せる。</h2></div>
+ <div><h2>別の案を、<wbr>捨てずに残せる。</h2><p>AIが描いた絵も、案の1つ。決めるのは、描く人です。</p></div>
  <video src="film/wake.mp4" poster="film/wake.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="紙の横の付箋を押すたびに、白黒、色つき、集中線つきの絵へ入れ替わる録画"></video>
 </div></section>
 <section class="band pair"><div class="in">
@@ -208,7 +217,7 @@ footer img{width:150px;margin-right:auto;filter:invert(1)}
  <div class="logos"><img src="img/logo.svg" alt="Kakuのロゴ、黒" width="3577" height="1478"><img src="img/logo.svg" alt="Kakuのロゴ、白" width="3577" height="1478"></div>
 </div></section>
 
-<section class="in small credit" id="credit"><p>使った絵と映像: チャールズ・ダナ・ギブソン（1867–1944）「The Eternal Question」1903年ごろ。「鳥獣人物戯画」甲巻、12–13世紀（<a href="https://commons.wikimedia.org/wiki/File:Chouju_sumou.jpg">写真</a>）。ウィリアム・K・L・ディクソン（1860–1935）、ウィリアム・ハイス（1847ごろ–1910）「Annabelle Serpentine Dance」1895年（<a href="https://commons.wikimedia.org/wiki/File:Serpentine_Dance_(1895)_-_yt.webm">映像</a>）。</p></section>
+<section class="in small credit" id="credit"><p>使った絵と映像: チャールズ・ダナ・ギブソン（1867–1944）「The Eternal Question」1903年ごろ。「鳥獣人物戯画」甲巻、12–13世紀（<a href="https://commons.wikimedia.org/wiki/File:Chouju_sumou.jpg">写真</a>）。ウィリアム・K・L・ディクソン（1860–1935）、ウィリアム・ハイス（1847ごろ–1910）「Annabelle Serpentine Dance」1895年（<a href="https://commons.wikimedia.org/wiki/File:Serpentine_Dance_(1895)_-_yt.webm">映像</a>）。ウィンザー・マッケイ（1870ごろ–1934）「Little Nemo in Slumberland」1908年7月26日（<a href="https://commons.wikimedia.org/wiki/File:Little_Nemo_Walking_Bed_detail.jpg">絵</a>）。独り言の声: VOICEVOX:玄野武宏。</p></section>
 </main>
 
 <footer><div class="in small"><img src="img/logo-small.svg" alt="Kaku ILBZ-0000" width="3609" height="1510"><a data-link="releases" href="#">すべての版と説明</a><a data-link="issues" href="#">不具合を知らせる</a><span>作った人 @illbouze</span></div></footer>
@@ -275,6 +284,10 @@ $('wipe').addEventListener('click',()=>{lines=[];sample=false;draw()});
 for(const r of document.querySelectorAll('[name=yen]'))r.addEventListener('change',()=>{button();draw()});
 new ResizeObserver(draw).observe(cv);
 button();draw();
+
+// 独り言の録画だけは音がある。押したら、頭から音つきで流す。
+const koe=document.getElementById('koe'),oto=document.querySelector('.oto');
+oto.addEventListener('click',()=>{koe.muted=!koe.muted;oto.textContent=koe.muted?'音を出す':'音を消す';oto.setAttribute('aria-pressed',!koe.muted);if(!koe.muted){koe.currentTime=0;koe.play()}});
 
 // 録画は、見えているあいだだけ動かす。動きを減らす設定なら、再生ボタンを出す。
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
