@@ -1,0 +1,52 @@
+# 本物のMacで、公開する前のMac版を試す。手で動かすときだけ流れる。
+# 試すものと台本は非公開の置き場から取る。ここに出すのは合否と件数と番号だけ。くわしい記録は、秘密の鍵がないと開けない形で残す。
+name: Mac版を試す
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: 試す所。落ちた所だけをやり直せる
+        type: choice
+        options: [all, arm-start, arm-ops, arm-camera, arm-parts, arm-blender, intel-start, intel-ops, intel-parts]
+      numbers:
+        description: opsでやり直す番号(例 3 14)。空なら全部
+        default: ""
+permissions: {}
+concurrency: mac
+jobs:
+  mac:
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        what: ${{ fromJSON(inputs.what == 'all' && '["arm-start","arm-ops","arm-camera","arm-parts","arm-blender","intel-start","intel-ops","intel-parts"]' || format('["{0}"]', inputs.what)) }}
+    name: ${{ matrix.what }}
+    runs-on: ${{ startsWith(matrix.what, 'arm') && 'macos-15' || 'macos-15-intel' }}
+    timeout-minutes: 60
+    env:
+      WHAT: ${{ matrix.what }}
+      KIT: 28739b80695a81fc7132c55381af7a5ee615725b
+    steps:
+      - name: 試すものを取る
+        env:
+          TOKEN: ${{ secrets.KAKU_SOURCE_TOKEN }}
+        run: |
+          [ -n "$TOKEN" ] || { echo "鍵が入っていません"; exit 1; }
+          b=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n'); echo "::add-mask::$b"; unset TOKEN
+          export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $b"
+          { git init -q kit && git -C kit fetch -q --depth 1 https://github.com/illbouze1994/kaku-source "$KIT" && git -C kit checkout -q FETCH_HEAD && kit/取る.sh "${WHAT#*-}"; } >/dev/null 2>&1 || { echo "取れませんでした"; exit 1; }
+      - name: 試す
+        timeout-minutes: 50
+        env:
+          NUMBERS: ${{ inputs.numbers }}
+        run: ZIP=$PWD/kit/mac/Kaku-mac.zip MODELS=$PWD/kit/models.tar kit/流す.sh "${WHAT#*-}"
+      - name: くわしい記録を暗号にする
+        if: always()
+        run: kit/包む.sh "$PWD/record.bin" >/dev/null 2>&1 || echo "記録を残せませんでした"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: record-${{ matrix.what }}
+          path: record.bin
+          if-no-files-found: ignore
+          retention-days: 3
