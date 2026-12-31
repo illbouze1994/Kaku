@@ -9,7 +9,7 @@
 
 <p align="center">
   <b>Downloads are coming soon</b> (final testing in progress) |
-  <a href="https://illbouze1994.github.io/kaku/">Website (Japanese)</a> |
+  <a href="https://illbouze1994.github.io/Kaku/">Website (Japanese)</a> |
   <a href="README.md">日本語</a>
 </p>
 
@@ -74,7 +74,7 @@ At the root of Kaku is the idea of holding the line as the basic unit. This draw
 
 When you fix a line in Kaku, the original line itself does not change. A different line, much like it, is simply added. The earlier line remains.
 
-The full text is in [Why I made Kaku](https://illbouze1994.github.io/kaku/why.html) (Japanese).
+The full text is in [Why I made Kaku](https://illbouze1994.github.io/Kaku/why.html) (Japanese).
 
 ## Terms of use
 
@@ -83,4 +83,4 @@ Terms for third-party components are in [NOTICE.md](NOTICE.md), [kaku-LICENSES.t
 
 ## Found a bug?
 
-Please open an [issue](https://github.com/illbouze1994/kaku/issues). English is fine. Issues are public, so do not post personal details or drawings you want to keep private.
+Please open an [issue](https://github.com/illbouze1994/Kaku/issues). English is fine. Issues are public, so do not post personal details or drawings you want to keep private.

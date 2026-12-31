@@ -9,7 +9,7 @@
 
 <p align="center">
   <b>ダウンロードは準備中です</b>（最後の試験をしています）　|　
-  <a href="https://illbouze1994.github.io/kaku/">紹介のページ</a>　|　
+  <a href="https://illbouze1994.github.io/Kaku/">紹介のページ</a>　|　
   <a href="README.en.md">English</a>
 </p>
 
@@ -35,7 +35,7 @@
 3. 「吹き出し」を斜めに引き、「文字」で吹き出しをクリックして、セリフを打ちます。
 4. 「道具箱」の「書き出す」で、画像や本の形にします。
 
-描いたものは自動で保存されます。間違えたら、Ctrl+Zで戻します。くわしくは、[場面ごとの使い方](https://illbouze1994.github.io/kaku/use.html)と[操作マニュアル](https://illbouze1994.github.io/kaku/manual.html)にあります。
+描いたものは自動で保存されます。間違えたら、Ctrl+Zで戻します。くわしくは、[場面ごとの使い方](https://illbouze1994.github.io/Kaku/use.html)と[操作マニュアル](https://illbouze1994.github.io/Kaku/manual.html)にあります。
 
 ## できること
 
@@ -72,7 +72,7 @@ Kakuの根本にあるのは「線を基本単位」としてもつことです�
 
 Kakuにおいて、線を直すとき、元の線そのものが変わるのではありません。よく似た別の線が、新しく書き足されるだけです。前の線は残ります。
 
-全文は、[なぜKakuを作ったか](https://illbouze1994.github.io/kaku/why.html)にあります。
+全文は、[なぜKakuを作ったか](https://illbouze1994.github.io/Kaku/why.html)にあります。
 
 ## 使用条件
 
@@ -81,4 +81,4 @@ Kakuにおいて、線を直すとき、元の線そのものが変わるので�
 
 ## 不具合を見つけたら
 
-[Issues](https://github.com/illbouze1994/kaku/issues)に書いてください。だれでも読める所なので、名前や連絡先、見せたくない絵は載せないでください。
+[Issues](https://github.com/illbouze1994/Kaku/issues)に書いてください。だれでも読める所なので、名前や連絡先、見せたくない絵は載せないでください。
