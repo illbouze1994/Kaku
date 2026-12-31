@@ -106,3 +106,4 @@ This software is based in part on the work of the Independent JPEG Group.
 
 - チャールズ・ダナ・ギブソン(Charles Dana Gibson、1867-1944)「The Eternal Question」1903年ごろ
 - 作者不詳「鳥獣人物戯画」甲巻、12-13世紀。写真は https://commons.wikimedia.org/wiki/File:Chouju_sumou.jpg
+- エドワード・マイブリッジ(Eadweard Muybridge、1830-1904)「The Horse in Motion」1878年。写真は https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion.jpg
