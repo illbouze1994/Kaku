@@ -8,8 +8,7 @@
 <p align="center">Drawing software for manga and animation that keeps every line you draw.</p>
 
 <p align="center">
-  <a href="https://github.com/illbouze1994/kaku/releases/latest/download/Kaku-windows.zip"><b>Download for Windows</b></a> (about 1 GB, free) |
-  <a href="https://github.com/illbouze1994/kaku/releases/latest">Mac and Linux (trial)</a> |
+  <b>Downloads are coming soon</b> (final testing in progress) |
   <a href="https://illbouze1994.github.io/kaku/">Website (Japanese)</a> |
   <a href="README.md">日本語</a>
 </p>
@@ -28,7 +27,7 @@
 
 **Mac and Linux (trial)**
 
-See the [release page](https://github.com/illbouze1994/kaku/releases/latest) for the files and how to install them. On a Mac, the first launch is blocked because Kaku has no paid developer signature. Open System Settings, go to Privacy & Security, and click Open Anyway.
+The files and install steps will be on the release page. On a Mac, the first launch is blocked because Kaku has no paid developer signature. Open System Settings, go to Privacy & Security, and click Open Anyway.
 Voice commands and AI picture search need one more download (about 900 MB). We have not yet tested the Mac and Linux versions with a real pen tablet, Japanese input, or a real microphone or camera.
 
 **Draw a page**

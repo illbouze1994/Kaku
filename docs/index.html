@@ -152,6 +152,8 @@ footer img{width:150px;margin-right:auto}
 <script>
 // ここだけ直せば、リンクが全部替わります。
 const LINKS={
+  // リリースを公開したら true にする。false のあいだは、ダウンロードのボタンが「準備中」になる。
+  ready:false,
   // PayPalのリンク。金額を渡せるリンクなら、金額の所を {yen} と書く。例 https://paypal.me/名前/{yen}JPY
   // 空のあいだは「準備中」と出る。
   paypal:'',
@@ -162,7 +164,12 @@ const LINKS={
 };
 {
 const $=i=>document.getElementById(i);
-for(const a of document.querySelectorAll('[data-link]'))a.href=LINKS[a.dataset.link];
+for(const a of document.querySelectorAll('[data-link]')){
+  const k=a.dataset.link;
+  if(LINKS.ready||k==='issues'||k==='releases'){a.href=LINKS[k];continue}
+  a.removeAttribute('href');a.setAttribute('role','link');a.setAttribute('aria-disabled','true');
+  if(k==='windows')a.textContent='ダウンロードは準備中です';
+}
 
 const yen=()=>document.querySelector('[name=yen]:checked').value;
 const pay=$('pay');

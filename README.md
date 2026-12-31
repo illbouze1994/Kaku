@@ -8,8 +8,7 @@
 <p align="center">線を1本ずつ残す、漫画とアニメーションのための描画ソフト。</p>
 
 <p align="center">
-  <a href="https://github.com/illbouze1994/kaku/releases/latest/download/Kaku-windows.zip"><b>Windows版をダウンロード</b></a>（約1GB・無料）　|　
-  <a href="https://github.com/illbouze1994/kaku/releases/latest">Mac版とLinux版（お試し）</a>　|　
+  <b>ダウンロードは準備中です</b>（最後の試験をしています）　|　
   <a href="https://illbouze1994.github.io/kaku/">紹介のページ</a>　|　
   <a href="README.en.md">English</a>
 </p>
@@ -26,7 +25,7 @@
 
 **MacとLinuxで開く（お試し）**
 
-入れ方は、[リリースのページ](https://github.com/illbouze1994/kaku/releases/latest)にあります。Macでは、初めて開くと「開発元を確認できない」と出て止まります。システム設定の「プライバシーとセキュリティ」の「このまま開く」を押すと、開きます。
+入れ方は、リリースのページに書きます。Macでは、初めて開くと「開発元を確認できない」と出て止まります。システム設定の「プライバシーとセキュリティ」の「このまま開く」を押すと、開きます。
 声の指示と、AIで絵を探すことには、別のファイル（約900MB）も要ります。本物のペンタブ、日本語入力、本物のマイクとカメラでは、まだ確かめていません。
 
 **描く**
