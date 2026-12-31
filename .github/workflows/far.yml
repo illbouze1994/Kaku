@@ -36,7 +36,7 @@ jobs:
           [ -n "$TOKEN" ] || { echo "鍵が入っていません"; exit 1; }
           b=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\r\n'); echo "::add-mask::$b"; unset TOKEN
           export GIT_TERMINAL_PROMPT=0 GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $b" GIT_CONFIG_KEY_1=core.autocrlf GIT_CONFIG_VALUE_1=false
-          at=1; { git init -q kit && git -C kit fetch -q --depth 1 https://github.com/illbouze1994/kaku-source "$KIT" && git -C kit checkout -q FETCH_HEAD && at=2 && kit/遠く/取る.sh; } >/dev/null 2>&1 || { echo "取れませんでした($at)"; exit 1; }
+          at=1; { git init -q kit && git -C kit fetch -q --depth 1 https://github.com/illbouze1994/kaku-source "$KIT" && git -C kit checkout -q FETCH_HEAD && at=2 && kit/遠く/取る.sh; } >/dev/null 2>&1 || { echo "取れませんでした($at) $(ls kit 2>/dev/null | wc -l) $(grep -c $'\r' kit/包む.sh) $(ls kit/遠く/取る.sh >/dev/null 2>&1; echo $?) $(bash -c 'cd kit/遠く && mkdir -p ../出; echo $?' 2>&1 | tail -c 60)"; exit 1; }
       - name: 招く(始める)
         if: matrix.side == 'host'
         run: |
