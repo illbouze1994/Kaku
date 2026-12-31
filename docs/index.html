@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kakuのページ</title>
-<meta name="claude:search" content="漫画とアニメーションの描画ソフトKakuの公式ページ。紹介を読み、Windows版をダウンロードし、PayPalで寄付できる。白い紙に黒いコマ枠を並べた、漫画の1ページのような見た目。ランディングページ、寄付ページ。">
+<meta name="claude:search" content="漫画とアニメーションの描画ソフトKakuの公式ページ。紹介を読み、Windows版をダウンロードし、GitHub Sponsorsで応援できる。白い紙に黒いコマ枠を並べた、漫画の1ページのような見た目。ランディングページ、寄付ページ。">
 <meta name="description" content="線を1本ずつ残す、漫画とアニメーションのための描画ソフト。無料で、仕事にも使えます。">
 <meta property="og:title" content="Kaku">
 <meta property="og:description" content="線を1本ずつ残す、漫画とアニメーションのための描画ソフト。無料で、仕事にも使えます。">
@@ -62,8 +62,8 @@ fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity
 fieldset span{display:flex;align-items:center;justify-content:center;min-height:62px;border:3px solid #fff;font-weight:900;font-size:22px}
 fieldset input:checked+span{background:#fff;color:#000}
 fieldset input:focus-visible+span{outline:4px solid #6aa5ff;outline-offset:3px}
-#pay{width:100%;min-height:66px;font-size:21px;margin-bottom:16px}
-#pay[aria-disabled=true]{background:#3a3a3a;cursor:default}
+#pay,#sponsor{width:100%;min-height:66px;font-size:21px;margin-bottom:16px}
+#paypal{margin-top:28px}
 .paper{background:#fff;color:#000;border:5px solid #fff;position:relative}
 canvas{display:block;width:100%;height:clamp(240px,34vw,400px);touch-action:none;cursor:crosshair}
 .paper div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 6px 4px 14px;border-top:3px solid #000}
@@ -116,18 +116,22 @@ footer img{width:150px;margin-right:auto}
  <div>
   <h2>Kakuを、寄付で応援する</h2>
   <p>Kakuは無料です。寄付をしても、しなくても、使える機能は同じです。気に入ったら、開発の続きを支えてください。</p>
-  <fieldset><legend>金額</legend>
+  <a class="btn" id="sponsor" href="https://github.com/sponsors/illbouze1994">GitHub Sponsorsで応援する</a>
+  <p class="small">金額は、次に開くGitHubの画面で選びます。GitHubのアカウントが要ります。このページは、カード番号や名前を受け取りません。</p>
+  <div id="paypal" hidden>
+  <fieldset><legend>PayPalで寄付する金額</legend>
    <label><input type="radio" name="yen" id="y300" value="300"><span>300円</span></label>
    <label><input type="radio" name="yen" id="y1000" value="1000" checked><span>1,000円</span></label>
    <label><input type="radio" name="yen" id="y3000" value="3000"><span>3,000円</span></label>
    <label><input type="radio" name="yen" id="y0" value=""><span>自分で決める</span></label>
   </fieldset>
-  <a class="btn" id="pay" role="button" aria-disabled="true">寄付の受け付けは準備中です</a>
-  <p class="small" id="note">支払いはPayPalの画面で行います。このページは、カード番号や名前を受け取りません。</p>
+  <a class="btn" id="pay">PayPalで寄付する</a>
+  <p class="small" id="note">支払いはPayPalの画面で行います。</p>
+  </div>
  </div>
  <div class="paper">
-  <canvas id="cv" role="img" aria-label="線を引ける白い紙。選んだ金額で線の太さが変わる"></canvas>
-  <div><span class="small">ここにも描けます。金額を選び直すと、引いた線の太さも変わります。</span><button id="wipe" type="button">消す</button></div>
+  <canvas id="cv" role="img" aria-label="線を引ける白い紙"></canvas>
+  <div><span class="small" id="try">ここにも描けます。</span><button id="wipe" type="button">消す</button></div>
  </div>
 </div></section>
 
@@ -155,7 +159,7 @@ const LINKS={
   // リリースを公開したら true にする。false のあいだは、ダウンロードのボタンが「準備中」になる。
   ready:false,
   // PayPalのリンク。金額を渡せるリンクなら、金額の所を {yen} と書く。例 https://paypal.me/名前/{yen}JPY
-  // 空のあいだは「準備中」と出る。
+  // 空のあいだは、PayPalの金額とボタンを出さない。
   paypal:'',
   windows:'https://github.com/illbouze1994/Kaku/releases/latest/download/Kaku-windows.zip',
   latest:'https://github.com/illbouze1994/Kaku/releases/latest',
@@ -174,11 +178,11 @@ const yen=()=>document.querySelector('[name=yen]:checked').value;
 const pay=$('pay');
 function button(){
   if(!LINKS.paypal)return;
+  $('paypal').hidden=false;$('try').textContent='ここにも描けます。金額を選び直すと、引いた線の太さも変わります。';
   const y=yen(),passes=LINKS.paypal.includes('{yen}');
   pay.href=y||!passes?LINKS.paypal.replace('{yen}',y):LINKS.paypal.replace(/\/?\{yen\}(JPY)?/,'');
-  pay.removeAttribute('aria-disabled');pay.removeAttribute('role');
   pay.textContent=y?Number(y).toLocaleString('ja-JP')+'円をPayPalで寄付する':'PayPalで金額を決めて寄付する';
-  if(!passes)$('note').textContent='金額は、次に開くPayPalの画面で入れます。このページは、カード番号や名前を受け取りません。';
+  if(!passes)$('note').textContent='金額は、次に開くPayPalの画面で入れます。';
 }
 
 // 紙。線は点の並びで覚えておき、太さだけ後から替える。
