@@ -46,13 +46,15 @@ Your work is saved automatically. Press Ctrl+Z to undo.
 
 ![Panels splitting as lines are drawn across them](images/koma.gif)
 
-**Fix lines after you draw them.** When you bend a line, the color moves with it.
+**A photo of a drawing becomes editable lines.** Drop it on the 「取り込む」 (Import) window. You can then grab and bend each line.
 
-![Bending a line of the hair moves the hair color with it](images/nuru.gif)
+![A photo of an old scroll turns into lines, and the frog's belly line is pulled out](images/sen.gif)
 
-**Animate with the same tools.** Kaku can make the in-between drawings from the ones before and after.
+**A single drawing can move.** Pin the drawing and pull, or apply 「なびく」 (Flutter) to the hair. Kaku can also make the drawings between two of yours.
 
-![A character moving through in-between drawings](images/ugoku.gif)
+![A pinned frog throws a hare into the air](images/ugoku.gif)
+
+![In a pen drawing of a profile, only the hair flutters](images/kaze.gif)
 
 - **Try another version:** draw an alternative while keeping the current drawing.
 - **Import:** CLIP STUDIO PAINT files (.clip), PSD, images and PDF. Scanned line art can be turned into editable lines.

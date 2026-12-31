@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kakuの使い方</title>
-<meta name="claude:search" content="漫画とアニメーションの描画ソフトKakuの、場面ごとの使い方。ネームからペン入れ、線の直し、コマの割り直し、短い動き、書き出しなど8つの場面を、録画と手順で読む。白い紙に黒い枠の、漫画のような見た目。チュートリアル、ハウツー。">
+<meta name="claude:search" content="漫画とアニメーションの描画ソフトKakuの、場面ごとの使い方。ネームからペン入れ、線の直し、コマの割り直し、短い動き、書き出しなど10の場面を、録画と手順で読む。緑と肌色と黒の大きな色面に、録画を並べた見た目。チュートリアル、ハウツー。">
 <meta name="description" content="ネームからペン入れ、線の直し、短い動き、書き出しまで。したいことから選べる、Kakuの使い方です。">
 <meta property="og:title" content="Kakuの使い方">
 <meta property="og:description" content="ネームからペン入れ、線の直し、短い動き、書き出しまで。したいことから選べる、Kakuの使い方です。">
@@ -13,39 +13,49 @@
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icon.png">
 <link rel="stylesheet" href="site.css">
 </head><body>
-<nav class="in" aria-label="ページ"><a href="index.html">はじめ</a><a href="use.html" aria-current="page">使い方</a><a href="why.html">なぜ作ったか</a><a href="manual.html">マニュアル</a></nav>
+<nav class="in" aria-label="ページ"><a href="index.html"><img src="img/logo.svg" alt="Kaku" width="3577" height="1478"></a><a href="use.html" aria-current="page">使い方</a><a href="why.html">なぜ作ったか</a><a href="manual.html">マニュアル</a><a href="index.html#give">寄付で応援する</a></nav>
 <header class="in top"><h1>したいことから<br>始める</h1>
-<ul><li><a href="#name">ネームからペン入れまで</a></li><li><a href="#fix">描いた線を、後から直す</a></li><li><a href="#panel">話に合わせて、コマを割り直す</a></li><li><a href="#branch">迷ったら、別の案も描いておく</a></li><li><a href="#move">短い動きを作る</a></li><li><a href="#conte">漫画から、絵コンテを作る</a></li><li><a href="#print">印刷所や、ネットへ出す</a></li><li><a href="#ai">隣の人に聞くように、AIに頼む</a></li></ul></header>
+<ul><li><a href="#name">ネームからペン入れまで</a></li><li><a href="#scan">紙に描いた絵を、線にして取り込む</a></li><li><a href="#fix">描いた線を、後から直す</a></li><li><a href="#panel">話に合わせて、コマを割り直す</a></li><li><a href="#branch">迷ったら、別の案も描いておく</a></li><li><a href="#move">短い動きを作る</a></li><li><a href="#wind">1枚の絵のまま、動かす</a></li><li><a href="#conte">漫画から、絵コンテを作る</a></li><li><a href="#print">印刷所や、ネットへ出す</a></li><li><a href="#ai">隣の人に聞くように、AIに頼む</a></li></ul></header>
 <main class="use"><section id="name"><div class="in">
  <div class="tell"><h2>ネームからペン入れまで</h2><p>ネームも、下描きも、ペン入れも、同じ紙の上で進めます。</p>
  <ol><li>「コマ」を持ち、紙をクリックします。コマの外から外へ線を引くと、割れます。</li><li>「下描き」か「鉛筆」で、人物とセリフの場所をざっと入れます。ここまでがネームです。</li><li>「Gペン」に持ちかえて、上から描きます。コマの中で描き始めた線は、コマの外へはみ出しません。</li><li>「消しゴム」でなでます。消えるのは下描きと鉛筆だけで、ペンの線は残ります。</li><li>「吹き出し」を斜めに引き、「文字」でクリックしてセリフを打ちます。</li></ol><p class="note">「下描き」の青い線は、消し忘れても、書き出した画像には入りません。</p></div>
- <div class="show"><figure><video src="film/serifu.mp4" poster="film/serifu.jpg" controls muted playsinline preload="none" aria-label="吹き出しとセリフを入れる録画"></video></figure>
+ <div class="show"><figure><video src="film/fuki.mp4" poster="film/fuki.jpg" controls muted playsinline preload="none" aria-label="吹き出しを引き、ふちをとがらせ、文字を入れる録画"></video></figure>
  <p class="why"><b>なぜこうなっているか</b>清書のために別のファイルを作ると、ネームで考えたことが切り離されます。だから、同じ紙のままにしました。<a href="why.html#start">考えを読む</a></p>
  <p class="man">くわしい操作: <a href="manual.html#c1-5">最初の1ページを作る</a>、<a href="manual.html#c2-4">消す、戻す</a>、<a href="manual.html#c3-3">セリフを入れる</a></p></div>
+</div></section><section id="scan"><div class="in">
+ <div class="tell"><h2>紙に描いた絵を、線にして取り込む</h2><p>スキャンや写真の絵が、1本ずつ直せる線になります。</p>
+ <ol><li>「道具箱」の「取り込む」を押します。</li><li>線画の画像を、開いた窓へドラッグします。画像1枚が、新しい紙1枚になります。</li><li>入った線を、「線を曲げる」や「1本消す」で直します。</li></ol><p class="note">トーンのある絵には向きません。トーンの点が、細かい線になるためです。</p></div>
+ <div class="show"><figure><video src="film/sen.mp4" poster="film/sen.jpg" controls muted playsinline preload="none" aria-label="絵巻の写真を窓へ落とすと線に変わり、蛙の腹の線をつまんで太らせる録画"></video></figure>
+ <p class="man">くわしい操作: <a href="manual.html#c6-4">ほかのソフトの絵を取り込む</a>、<a href="manual.html#c2-6">線の形を直す</a></p></div>
 </div></section><section id="fix"><div class="in">
  <div class="tell"><h2>描いた線を、後から直す</h2><p>引き直さなくても、引いた線をつまんで直せます。</p>
  <ol><li>「線を曲げる」で、線をつまんで引きます。</li><li>揺れた所は、「線を描き直す」で上からなぞります。なぞった所だけが、新しい線に替わります。</li><li>はみ出した所は、「はみ出し消し」でなでます。ほかの線と交わる所まで消えます。</li><li>「線を太くする」「線を細くする」でなぞると、なぞった所の太さだけが変わります。</li></ol><p class="note">「線の中だけ」を入れて塗っておくと、線を直したとき、塗りの縁もついてきます。</p></div>
- <div class="show"><figure><video src="film/naosu.mp4" poster="film/naosu.jpg" controls muted playsinline preload="none" aria-label="引いた線を曲げ、なぞって直す録画"></video></figure>
+ <div class="show"><figure><video src="film/naosu.mp4" poster="film/naosu.jpg" controls muted playsinline preload="none" aria-label="蛙の腹の線をつまんで引き、太らせる録画"></video></figure>
  <p class="why"><b>なぜこうなっているか</b>線は、絵の具の跡ではなく、1本ずつの線として残っています。だから、後からつまめます。<a href="why.html#redraw">考えを読む</a></p>
  <p class="man">くわしい操作: <a href="manual.html#c2-6">線の形を直す</a>、<a href="manual.html#c2-5">描いた線を動かす</a>、<a href="manual.html#c2-1">線を引く、塗る</a></p></div>
 </div></section><section id="panel"><div class="in">
  <div class="tell"><h2>話に合わせて、コマを割り直す</h2><p>「この間は長い」と思ったら、描いた後でもコマを変えられます。</p>
  <ol><li>「コマ」を持ちます。隣のコマの中まで短く引くと、2つのコマがつながります。</li><li>角か辺をつまんで引くと、形が変わります。「コマの間」で、あいだの広さも変えられます。</li><li>場面の順番を替えるときは、コマの中をクリックし、別のコマの上まで引いて離します。枠の外をクリックすると、中身ごと入れ替わります。</li><li>文字で考えたいときは、「話を書く」の「コマ割り」に「大 小」「3コマ」のように書きます。「書いたとおりに、コマを引く」で、紙のコマがその形になります。</li></ol><p class="note">「似た割り方」を押すと、前に描いた、割り方の似た紙が並びます。コマが3つ以上ある紙で使えます。</p></div>
- <div class="show"><figure><video src="film/koma.mp4" poster="film/koma.jpg" controls muted playsinline preload="none" aria-label="コマを割り、つなぎ、形を変える録画"></video></figure>
+ <div class="show"><figure><video src="film/koma.mp4" poster="film/koma.jpg" controls muted playsinline preload="none" aria-label="コマを横切る線を引いて、絵の入ったコマを割る録画"></video></figure>
  <p class="why"><b>なぜこうなっているか</b>話は、描いているうちに変わります。先に決めた割り方に、後の絵が縛られないようにしました。<a href="why.html#anywhere">考えを読む</a></p>
  <p class="man">くわしい操作: <a href="manual.html#c3-1">コマを割る</a>、<a href="manual.html#c4-5">話を書く</a></p></div>
 </div></section><section id="branch"><div class="in">
  <div class="tell"><h2>迷ったら、別の案も描いておく</h2><p>今の絵を残したまま、もう1つの絵を描けます。</p>
  <ol><li>「描き分ける」を押します。今の絵の写しができ、紙の横に付箋が出ます。</li><li>写しに続きを描きます。前の絵は変わりません。</li><li>付箋を押すと、その案が前に出ます。見比べて、また別の案を足せます。</li><li>表情だけをためすときは、「トレペ」を重ねて上から描きます。紙の角をクリックすると、めくって比べられます。</li></ol></div>
- <div class="show"><figure><video src="film/wakeru.mp4" poster="film/wakeru.jpg" controls muted playsinline preload="none" aria-label="1つの絵から3つの案を描き分ける録画"></video></figure>
+ <div class="show"><figure><video src="film/wake.mp4" poster="film/wake.jpg" controls muted playsinline preload="none" aria-label="付箋を押すたびに、白黒、色つき、集中線つきの絵へ入れ替わる録画"></video></figure>
  <p class="why"><b>なぜこうなっているか</b>選ばなかった案は、失敗作ではありません。もう1つのありえた作品として、残しておけます。<a href="why.html#redraw">考えを読む</a></p>
  <p class="man">くわしい操作: <a href="manual.html#c4-4">同じ絵から描き分ける</a>、<a href="manual.html#c2-3">紙を重ねてなぞる</a></p></div>
 </div></section><section id="move"><div class="in">
  <div class="tell"><h2>短い動きを作る</h2><p>2枚描けば、あいだの絵をKakuが作ります。</p>
  <ol><li>「動きを作る」を押し、1枚目の絵を描きます。</li><li>「新しい紙」を押します。赤く透けた前の絵を見ながら、次の絵を描きます。</li><li>前の紙を選び、「間の絵を作る」を押します。くり返すと、あいだが細かくなります。</li><li>「再生」で動きを見ます。違う線は、ペンと砂消しで直します。</li><li>「書き出す」で、動画、くり返すGIF、1コマずつの画像などにします。</li></ol><p class="note">MP4にするには、PCにffmpegが要ります。入っていないPCでは、AVIで保存されます。</p></div>
- <div class="show"><figure><video src="film/ugoku.mp4" poster="film/ugoku.jpg" controls muted playsinline preload="none" aria-label="2枚の絵のあいだを作り、再生する録画"></video></figure>
+ <div class="show"><figure><video src="film/aida.mp4" poster="film/aida.jpg" controls muted playsinline preload="none" aria-label="向きの違う2枚の兎のあいだの絵を作り、再生する録画"></video></figure>
  <p class="why"><b>なぜこうなっているか</b>あいだの絵は、多いほどよいわけではありません。どこに入れ、どこを抜くかは、描く人が決めます。<a href="why.html#start">考えを読む</a></p>
  <p class="man">くわしい操作: <a href="manual.html#c5-1">動く絵を描く</a>、<a href="manual.html#c5-2">間の絵を作る</a>、<a href="manual.html#c5-4">動きを書き出す</a></p></div>
+</div></section><section id="wind"><div class="in">
+ <div class="tell"><h2>1枚の絵のまま、動かす</h2><p>描き足さなくても、髪や服をなびかせられます。</p>
+ <ol><li>「取っておく」で髪を囲み、名前を付けます。</li><li>「道具箱」の「動きを作る」を押します。</li><li>「機能」で「飾りと変形」を入れ、「変形」から「なびく」を選びます。</li><li>髪の線をつかみ、風の向きへ引きます。</li><li>「動き」の窓の「再生」で確かめます。</li></ol><p class="note">手足を動かしたいときは、「機能」で「ピンで動かす」を入れます。絵にピンを留め、コマごとに引きます。</p></div>
+ <div class="show"><figure><video src="film/kaze.mp4" poster="film/kaze.jpg" controls muted playsinline preload="none" aria-label="「なびく」を選んで髪の上を引くと、再生したとき髪が揺れる録画"></video></figure>
+ <p class="man">くわしい操作: <a href="manual.html#c8-14">名前を付けた絵に飾りを付ける</a>、<a href="manual.html#c4-1">絵に名前を付ける</a>、<a href="manual.html#c5-4">動きを書き出す</a></p></div>
 </div></section><section id="conte"><div class="in">
  <div class="tell"><h2>漫画から、絵コンテを作る</h2><p>描いた漫画のコマを、そのままカットにできます。</p>
  <ol><li>元にする漫画のページを出し、「絵コンテ」を押します。</li><li>「漫画から作る」を押し、使うページを確かめます。</li><li>「コマをカットにする」を押します。コマが読む順にカットになり、吹き出しの言葉は「セリフ」に入ります。</li><li>秒数を決め、Escを押してから「通して見る」を押します。</li></ol><p class="note">反対に、「漫画にする」で、カットから漫画のページも作れます。絵は写されるので、元の絵は変わりません。</p></div>
@@ -55,7 +65,7 @@
 </div></section><section id="print"><div class="in">
  <div class="tell"><h2>印刷所や、ネットへ出す</h2><p>出す先を選ぶと、ファイルの形、色、細かさがまとめて決まります。</p>
  <ol><li>「道具箱」の「書き出す」を押します。</li><li>左の小さな紙で、出す範囲を選びます。</li><li>「何に出すか」で、「同人誌の本文」「商業誌の原稿」「電子書籍」「縦読み」「ネットにのせる絵」などから選びます。</li><li>仕上がりを確かめて、「書き出す」を押します。</li></ol><p class="note">書き出したファイルを、実際の印刷所や電子書籍の店には、まだ出していません。送る前に、印刷所の案内にある形、大きさ、色と合っているかを確かめてください。</p></div>
- <div class="show"><figure><img src="film/export.png" alt="「書き出す」の窓。左に小さな紙、真ん中に仕上がり、右に出す先が並んでいる" width="1320" height="820"></figure>
+ <div class="show"><figure><img src="film/export.png" alt="「書き出す」の窓。左に小さな紙、真ん中に仕上がり、右に出す先が並んでいる" width="1320" height="731"></figure>
  <p class="why"><b>なぜこうなっているか</b>中の線は、SVGという普通のテキストでも残ります。Kakuがなくなっても、作品は開けます。<a href="why.html#together">考えを読む</a></p>
  <p class="man">くわしい操作: <a href="manual.html#c6-6">画像や本のファイルにする</a>、<a href="manual.html#c6-7">見開きと紙を整える</a></p></div>
 </div></section><section id="ai"><div class="in">
@@ -65,6 +75,6 @@
  <p class="why"><b>なぜこうなっているか</b>どこまで頼むかは、描く人がその都度決めます。最初から最後まで、自分で描いてもかまいません。<a href="why.html#together">考えを読む</a></p>
  <p class="man">くわしい操作: <a href="manual.html#c7-1">AIとつなぐ</a>、<a href="manual.html#c4-1">絵に名前を付ける</a></p></div>
 </div></section>
-<p class="in small last">録画は公開前の版のもので、早送りの所があります。録画の中の「たたく」は、クリックすることです。</p></main>
+<p class="in small last">録画は、公開前のLinux版を動かして撮り、早送りの所があります。ペンの絵は、後から描き足しました。使った絵の作者と出どころは、<a href="index.html#credit">はじめのページの下</a>にあります。</p></main>
 <footer><div class="in small"><img src="img/logo-small.svg" alt="Kaku ILBZ-0000" width="3609" height="1510"><a href="index.html">ダウンロード</a><a href="index.html#give">寄付で応援する</a><a href="https://github.com/illbouze1994/Kaku/issues">不具合を知らせる</a><span>作った人 @illbouze</span></div></footer>
 </body></html>

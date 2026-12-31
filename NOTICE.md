@@ -99,3 +99,10 @@ This software is based in part on the work of the Independent JPEG Group.
 
 `kaku.exe`と`kaku-find.exe`に入っているすべての部品の使用条件は`kaku-LICENSES.txt`に、
 `kaku-model.exe`の分は`kaku-model-LICENSES.txt`にあります。配るときは、一緒に置いてください。
+
+## 紹介に使った絵
+
+紹介ページ(`docs/`)とREADMEの録画には、保護期間が終わった次の絵を使っています。どちらもKakuで線を取り込み、蛙と兎には色を足しました。
+
+- チャールズ・ダナ・ギブソン(Charles Dana Gibson、1867-1944)「The Eternal Question」1903年ごろ
+- 作者不詳「鳥獣人物戯画」甲巻、12-13世紀。写真は https://commons.wikimedia.org/wiki/File:Chouju_sumou.jpg
