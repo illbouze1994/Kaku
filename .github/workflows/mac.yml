@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 60
     env:
       WHAT: ${{ matrix.what }}
-      KIT: 9211d5dbf001aaeca5e3a7ce4dd4ae13610fd01b
+      KIT: 59f037f08c034a73f450a1bcfd8905cb428edad2
     steps:
       - name: 試すものを取る
         env:
